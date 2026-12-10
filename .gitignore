@@ -1,7 +1,9 @@
+
 # Configuration locale
 .vscode/
+.idea/
 
-# Fichiers système
+# Fichiers systeme
 .DS_Store
 Thumbs.db
 
@@ -11,7 +13,16 @@ Thumbs.db
 
 # Variables sensibles
 .env
-.env.local
+.env.*
+!.env.example
 
-# Dépendances éventuelles
+# Dependances
 node_modules/
+vendor/
+
+# Tests
+.phpunit.result.cache
+coverage/
+
+# Fichiers utilisateurs
+storage/uploads/
