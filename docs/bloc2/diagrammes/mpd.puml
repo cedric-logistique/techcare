@@ -1,0 +1,119 @@
+
+@startuml
+title TechCare - Modele physique de donnees (MPD)\nMySQL 8.4 - InnoDB
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam ArrowColor #334155
+
+skinparam class {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+}
+
+hide circle
+hide methods
+
+entity "roles" as R {
+  * id : INT UNSIGNED <<PK, AI>>
+  --
+  libelle : VARCHAR(30) <<NN, UQ>>
+}
+
+entity "utilisateurs" as U {
+  * id : INT UNSIGNED <<PK, AI>>
+  --
+  role_id : INT UNSIGNED <<FK, NN>>
+  nom : VARCHAR(100) <<NN>>
+  prenom : VARCHAR(100) <<NN>>
+  email : VARCHAR(255) <<NN, UQ>>
+  telephone : VARCHAR(20) <<NULL>>
+  mot_de_passe : VARCHAR(255) <<NN>>
+  date_creation : DATETIME <<NN, DEFAULT NOW>>
+  --
+  INDEX (role_id)
+}
+
+entity "prestations" as P {
+  * id : INT UNSIGNED <<PK, AI>>
+  --
+  nom : VARCHAR(150) <<NN, UQ>>
+  description : TEXT <<NN>>
+  tarif : DECIMAL(10,2) <<NN>>
+  actif : BOOLEAN <<NN, DEFAULT TRUE>>
+  date_creation : DATETIME <<NN, DEFAULT NOW>>
+  --
+  CHECK (tarif >= 0)
+}
+
+entity "statuts" as S {
+  * id : INT UNSIGNED <<PK, AI>>
+  --
+  libelle : VARCHAR(50) <<NN, UQ>>
+}
+
+entity "demandes" as D {
+  * id : INT UNSIGNED <<PK, AI>>
+  --
+  reference : VARCHAR(30) <<NN, UQ>>
+  client_id : INT UNSIGNED <<FK, NN>>
+  prestation_id : INT UNSIGNED <<FK, NN>>
+  statut_id : INT UNSIGNED <<FK, NN>>
+  description : TEXT <<NN>>
+  tarif_applique : DECIMAL(10,2) <<NN>>
+  date_creation : DATETIME <<NN, DEFAULT NOW>>
+  date_modification : DATETIME <<NN, DEFAULT NOW>>
+  --
+  CHECK (tarif_applique >= 0)
+  INDEX (client_id)
+  INDEX (prestation_id)
+  INDEX (statut_id)
+  INDEX (date_creation)
+  date_modification : ON UPDATE CURRENT_TIMESTAMP
+}
+
+entity "affectations" as A {
+  * demande_id : INT UNSIGNED <<PK, FK>>
+  * technicien_id : INT UNSIGNED <<PK, FK>>
+  --
+  date_affectation : DATETIME <<NN, DEFAULT NOW>>
+  --
+  PRIMARY KEY (demande_id, technicien_id)
+  INDEX (technicien_id)
+}
+
+R ||--o{ U : role_id
+
+U ||--o{ D : client_id
+
+P ||--o{ D : prestation_id
+
+S ||--o{ D : statut_id
+
+D ||--o{ A : demande_id
+
+U ||--o{ A : technicien_id
+
+note bottom of A
+  Toutes les cles etrangeres :
+  ON DELETE RESTRICT
+  ON UPDATE RESTRICT
+end note
+
+legend bottom
+  PK : PRIMARY KEY
+  FK : FOREIGN KEY
+  AI : AUTO_INCREMENT
+  NN : NOT NULL
+  UQ : UNIQUE
+  NULL : valeur facultative
+  DEFAULT NOW : DEFAULT CURRENT_TIMESTAMP
+  Moteur : InnoDB
+  Encodage : utf8mb4
+endlegend
+
+@enduml

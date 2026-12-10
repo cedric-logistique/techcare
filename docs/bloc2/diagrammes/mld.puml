@@ -1,0 +1,95 @@
+
+@startuml
+title TechCare - Modele logique de donnees (MLD)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam ArrowColor #334155
+
+skinparam class {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  HeaderBackgroundColor #DBEAFE
+  FontColor #0F172A
+}
+
+hide circle
+hide methods
+
+entity "roles" as R {
+  * id <<PK>>
+  --
+  libelle
+}
+
+entity "utilisateurs" as U {
+  * id <<PK>>
+  --
+  role_id <<FK>>
+  nom
+  prenom
+  email
+  telephone
+  mot_de_passe
+  date_creation
+}
+
+entity "prestations" as P {
+  * id <<PK>>
+  --
+  nom
+  description
+  tarif
+  actif
+  date_creation
+}
+
+entity "statuts" as S {
+  * id <<PK>>
+  --
+  libelle
+}
+
+entity "demandes" as D {
+  * id <<PK>>
+  --
+  reference
+  client_id <<FK>>
+  prestation_id <<FK>>
+  statut_id <<FK>>
+  description
+  tarif_applique
+  date_creation
+  date_modification
+}
+
+entity "affectations" as A {
+  * demande_id <<PK, FK>>
+  * technicien_id <<PK, FK>>
+  --
+  date_affectation
+}
+
+R ||--o{ U : role_id
+
+U ||--o{ D : client_id
+
+P ||--o{ D : prestation_id
+
+S ||--o{ D : statut_id
+
+D ||--o{ A : demande_id
+
+U ||--o{ A : technicien_id
+
+legend bottom
+  PK : Cle primaire
+  FK : Cle etrangere
+  PK composee : demande_id + technicien_id
+  Les roles client et technicien sont controles
+  par la couche metier de l'application.
+endlegend
+
+@enduml

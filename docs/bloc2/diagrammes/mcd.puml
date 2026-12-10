@@ -1,0 +1,79 @@
+
+@startuml
+title TechCare - Modele conceptuel de donnees (MCD)
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam ArrowColor #334155
+
+skinparam rectangle {
+  BackgroundColor #EFF6FF
+  BorderColor #2563EB
+  FontColor #0F172A
+  RoundCorner 0
+}
+
+skinparam usecase {
+  BackgroundColor #FEF3C7
+  BorderColor #D97706
+  FontColor #92400E
+}
+
+rectangle "<b>ROLE</b>\n──────────────\n<u>id_role</u>\nlibelle" as R
+
+rectangle "<b>UTILISATEUR</b>\n──────────────\n<u>id_utilisateur</u>\nnom\nprenom\nemail\ntelephone\nmot_de_passe\ndate_creation" as U
+
+rectangle "<b>PRESTATION</b>\n──────────────\n<u>id_prestation</u>\nnom\ndescription\ntarif\nactif\ndate_creation" as P
+
+rectangle "<b>DEMANDE</b>\n──────────────\n<u>id_demande</u>\nreference\ndescription\ntarif_applique\ndate_creation\ndate_modification" as D
+
+rectangle "<b>STATUT</b>\n──────────────\n<u>id_statut</u>\nlibelle" as S
+
+usecase "POSSEDER" as A1
+usecase "EFFECTUER" as A2
+usecase "CONCERNER" as A3
+usecase "CARACTERISER" as A4
+usecase "ETRE AFFECTE\n──────────────\ndate_affectation" as A5
+
+R "0,N" -right- A1
+A1 -right- "1,1" U
+
+U "0,N" -down- A2
+A2 -down- "1,1" D
+
+P "0,N" -right- A3
+A3 -right- "1,1" D
+
+S "0,N" -left- A4
+A4 -left- "1,1" D
+
+U "0,N" -right- A5
+A5 -down- "0,N" D
+
+note bottom of D
+  Une demande appartient a un client.
+  Elle concerne une prestation.
+  Elle possede un statut.
+end note
+
+note right of A5
+  Affectation reservee
+  aux techniciens.
+end note
+
+note left of A2
+  Demande effectuee
+  uniquement par un client.
+end note
+
+legend bottom
+  Identifiants soulignes
+  Rectangles : entites
+  Ellipses : associations
+  0,N : zero a plusieurs
+  1,1 : exactement un
+endlegend
+
+@enduml
