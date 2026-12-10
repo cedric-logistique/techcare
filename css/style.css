@@ -478,4 +478,40 @@ textarea {
         transition: none !important;
     }
 }
+/* Récapitulatif de la demande */
 
+#recapitulatif h3 {
+    font-size: 24px;
+    margin-bottom: 24px;
+}
+
+#recapitulatif-contenu {
+    margin-bottom: 24px;
+}
+
+#recapitulatif-contenu p {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#recapitulatif-contenu strong {
+    color: var(--dark);
+}
+
+#confirmation {
+    max-width: 850px;
+    margin: 24px auto;
+    text-align: center;
+    font-weight: 600;
+}
+
+.invalid {
+    border: 2px solid var(--error);
+    background-color: #fef2f2;
+}
+
+.error:empty {
+    display: none;
+}
