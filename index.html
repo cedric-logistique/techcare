@@ -1,43 +1,321 @@
 
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="TechCare, assistance et dépannage informatique.">
     <title>TechCare - Assistance informatique</title>
-
-    <!-- Favicon provisoire -->
     <link rel="icon" href="data:,">
-
-    <!-- Liaison avec le fichier CSS -->
     <link rel="stylesheet" href="css/style.css">
-
-    <!-- Liaison avec le fichier JavaScript -->
     <script src="js/app.js" defer></script>
 </head>
-
 <body>
 
-    <!-- En-tête -->
-    <header>
-        <h1>TechCare</h1>
+    <!-- En-tête et navigation -->
+    <header class="header">
+        <div class="container navigation">
+            <a href="#accueil" class="logo">Tech<span>Care</span></a>
+
+            <nav aria-label="Navigation principale">
+                <ul>
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#prestations">Nos prestations</a></li>
+                    <li><a href="#tarifs">Tarifs</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+
+            <a href="#intervention" class="btn">
+                Demander une intervention
+            </a>
+        </div>
     </header>
 
-    <!-- Contenu principal -->
     <main>
-        <section>
-            <h2>Bienvenue chez TechCare</h2>
-            <p>Votre partenaire en assistance informatique.</p>
+
+        <!-- Section d'accueil -->
+        <section id="accueil" class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <span class="tag">Votre partenaire informatique</span>
+
+                    <h1>Votre informatique, entre de bonnes mains.</h1>
+
+                    <p>
+                        TechCare vous accompagne dans le diagnostic,
+                        la réparation et la configuration de vos équipements
+                        informatiques.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#intervention" class="btn">
+                            Demander une intervention
+                        </a>
+
+                        <a href="#prestations" class="btn btn-outline">
+                            Découvrir nos prestations
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual">
+                    <svg viewBox="0 0 400 260" role="img"
+                         aria-label="Illustration d'un ordinateur protégé">
+                        <rect x="35" y="20" width="330" height="190"
+                              rx="16" fill="#0F172A"/>
+                        <rect x="50" y="35" width="300" height="155"
+                              rx="8" fill="#DBEAFE"/>
+                        <path d="M200 60 L250 80 V125
+                                 Q250 165 200 180
+                                 Q150 165 150 125 V80 Z"
+                              fill="#2563EB"/>
+                        <path d="M177 118 L193 135 L225 100"
+                              fill="none" stroke="white"
+                              stroke-width="9"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"/>
+                        <rect x="175" y="210" width="50" height="25"
+                              fill="#64748B"/>
+                        <rect x="125" y="235" width="150" height="12"
+                              rx="6" fill="#0F172A"/>
+                    </svg>
+                </div>
+            </div>
         </section>
+
+        <!-- Catalogue des prestations -->
+        <section id="prestations" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Nos prestations</h2>
+                    <p>Des solutions adaptées à vos besoins informatiques.</p>
+                </div>
+
+                <label for="recherche">Rechercher une prestation</label>
+                <input type="search" id="recherche"
+                       class="search"
+                       placeholder="Exemple : réparation">
+
+                <div class="services-grid" id="services-list">
+
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">🔍</span>
+                        <h3>Diagnostic informatique</h3>
+                        <p>Identification des problèmes matériels et logiciels.</p>
+                        <strong class="price">29 €</strong>
+                        <button type="button" class="btn select-service"
+                                data-service="diagnostic">
+                            Sélectionner
+                        </button>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">🛠️</span>
+                        <h3>Réparation ordinateur</h3>
+                        <p>Dépannage et remise en état de votre ordinateur.</p>
+                        <strong class="price">69 €</strong>
+                        <button type="button" class="btn select-service"
+                                data-service="reparation">
+                            Sélectionner
+                        </button>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">🛡️</span>
+                        <h3>Suppression de logiciels indésirables</h3>
+                        <p>Nettoyage des logiciels indésirables et sécurisation.</p>
+                        <strong class="price">49 €</strong>
+                        <button type="button" class="btn select-service"
+                                data-service="nettoyage">
+                            Sélectionner
+                        </button>
+                    </article>
+
+                    <article class="service-card">
+                        <span class="service-icon" aria-hidden="true">⚙️</span>
+                        <h3>Installation et configuration</h3>
+                        <p>Installation de logiciels et configuration des équipements.</p>
+                        <strong class="price">59 €</strong>
+                        <button type="button" class="btn select-service"
+                                data-service="installation">
+                            Sélectionner
+                        </button>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Section tarifaire -->
+        <section id="tarifs" class="section section-alt">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Nos tarifs</h2>
+                    <p>Des prix clairs et transparents.</p>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Prestation</th>
+                                <th scope="col">Tarif</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Diagnostic informatique</td>
+                                <td>29 €</td>
+                            </tr>
+                            <tr>
+                                <td>Réparation ordinateur</td>
+                                <td>69 €</td>
+                            </tr>
+                            <tr>
+                                <td>Suppression de logiciels indésirables</td>
+                                <td>49 €</td>
+                            </tr>
+                            <tr>
+                                <td>Installation et configuration</td>
+                                <td>59 €</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formulaire de demande -->
+        <section id="intervention" class="section">
+            <div class="container">
+                <div class="section-heading">
+                    <h2>Demander une intervention</h2>
+                    <p>Décrivez votre besoin en quelques étapes.</p>
+                </div>
+
+                <form id="intervention-form" class="form-card">
+                    <p class="form-info">
+                        Tous les champs sont obligatoires.
+                    </p>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" name="nom"
+                                   autocomplete="family-name" required>
+                            <small class="error" id="nom-error"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" name="prenom"
+                                   autocomplete="given-name" required>
+                            <small class="error" id="prenom-error"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Adresse électronique</label>
+                            <input type="email" id="email" name="email"
+                                   autocomplete="email" required>
+                            <small class="error" id="email-error"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telephone">Téléphone</label>
+                            <input type="tel" id="telephone" name="telephone"
+                                   autocomplete="tel" required>
+                            <small class="error" id="telephone-error"></small>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="prestation">Type de prestation</label>
+                            <select id="prestation" name="prestation" required>
+                                <option value="">Choisir une prestation</option>
+                                <option value="diagnostic">Diagnostic informatique</option>
+                                <option value="reparation">Réparation ordinateur</option>
+                                <option value="nettoyage">Suppression de logiciels indésirables</option>
+                                <option value="installation">Installation et configuration</option>
+                            </select>
+                            <small class="error" id="prestation-error"></small>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description">Description du problème</label>
+                            <textarea id="description" name="description"
+                                      rows="5" minlength="20"
+                                      placeholder="Décrivez votre problème informatique..."
+                                      required></textarea>
+                            <small class="error" id="description-error"></small>
+                        </div>
+
+                    </div>
+
+                    <div class="estimated-price">
+                        <span>Tarif estimé</span>
+                        <strong id="prix-estime" aria-live="polite">—</strong>
+                    </div>
+
+                    <button type="submit" class="btn btn-full" disabled>
+                        Vérifier ma demande
+                    </button>
+
+                    <p class="form-info">
+                        Formulaire de démonstration. Aucune donnée
+                        n'est transmise à un serveur.
+                    </p>
+                </form>
+
+                <!-- Récapitulatif préparé pour la mission 4 -->
+                <section id="recapitulatif" class="form-card" hidden>
+                    <h3>Récapitulatif de votre demande</h3>
+                    <div id="recapitulatif-contenu"></div>
+
+                    <div class="hero-actions">
+                        <button type="button" id="modifier" class="btn btn-outline">
+                            Modifier ma demande
+                        </button>
+                        <button type="button" id="confirmer" class="btn">
+                            Confirmer ma demande
+                        </button>
+                    </div>
+                </section>
+
+                <p id="confirmation" class="success"
+                   role="status" hidden></p>
+
+            </div>
+        </section>
+
     </main>
 
     <!-- Pied de page -->
-    <footer>
-        <p>TechCare - Tous droits réservés.</p>
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="#accueil" class="logo">Tech<span>Care</span></a>
+                <p>Votre partenaire en assistance informatique.</p>
+            </div>
+
+            <div>
+                <h3>Navigation</h3>
+                <a href="#accueil">Accueil</a>
+                <a href="#prestations">Nos prestations</a>
+                <a href="#tarifs">Tarifs</a>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+                <p>contact@techcare.example</p>
+                <p>Coordonnées fictives</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            © 2026 TechCare — Projet pédagogique.
+        </div>
     </footer>
 
 </body>
-
 </html>
