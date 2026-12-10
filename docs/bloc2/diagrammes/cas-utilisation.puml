@@ -1,0 +1,108 @@
+
+@startuml
+
+title TechCare - Diagramme de cas d'utilisation
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam actorStyle stickman
+skinparam packageStyle rectangle
+
+skinparam usecase {
+    BackgroundColor #EFF6FF
+    BorderColor #2563EB
+    FontColor #0F172A
+}
+
+actor "Visiteur" as V
+actor "Client" as C
+actor "Administrateur" as A
+actor "Technicien" as T
+
+rectangle "Application TechCare" {
+
+    package "Espace public" {
+        usecase "Consulter la présentation" as UC1
+        usecase "Consulter les prestations\net les tarifs" as UC2
+        usecase "Créer un compte client" as UC3
+    }
+
+    package "Authentification" {
+        usecase "Se connecter" as UC4
+        usecase "Se déconnecter" as UC5
+    }
+
+    package "Espace client" {
+        usecase "Accéder au tableau de bord" as UC6
+        usecase "Effectuer une demande" as UC7
+        usecase "Sélectionner une prestation" as UC8
+        usecase "Consulter son historique" as UC9
+        usecase "Consulter le statut" as UC10
+        usecase "Consulter le détail\nde sa demande" as UC11
+    }
+
+    package "Espace administrateur" {
+        usecase "Accéder au tableau de bord\nadministratif" as UC12
+        usecase "Consulter les clients" as UC13
+        usecase "Consulter toutes les demandes" as UC14
+        usecase "Rechercher une demande" as UC15
+        usecase "Filtrer par statut" as UC16
+        usecase "Consulter le détail\nd'une intervention" as UC17
+        usecase "Modifier le statut" as UC18
+        usecase "Ajouter une prestation" as UC19
+        usecase "Modifier une prestation" as UC20
+        usecase "Supprimer une prestation" as UC21
+    }
+
+    package "Gestion des notes techniques" {
+        usecase "Ajouter une note" as UC22
+        usecase "Consulter les notes" as UC23
+        usecase "Rechercher une note" as UC24
+        usecase "Modifier une note" as UC25
+        usecase "Supprimer une note" as UC26
+    }
+}
+
+V -- UC1
+V -- UC2
+V -- UC3
+V -- UC4
+
+C -- UC2
+C -- UC4
+C -- UC5
+C -- UC6
+C -- UC7
+C -- UC9
+C -- UC10
+C -- UC11
+
+UC7 ..> UC8 : <<include>>
+
+A -- UC4
+A -- UC5
+A -- UC12
+A -- UC13
+A -- UC14
+A -- UC15
+A -- UC16
+A -- UC17
+A -- UC18
+A -- UC19
+A -- UC20
+A -- UC21
+A -- UC23
+A -- UC24
+
+T -- UC4
+T -- UC5
+T -- UC17
+T -- UC22
+T -- UC23
+T -- UC24
+T -- UC25
+T -- UC26
+
+@enduml
