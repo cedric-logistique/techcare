@@ -1,0 +1,17 @@
+# Configuration locale
+.vscode/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+
+# Fichiers temporaires
+*.tmp
+*.log
+
+# Variables sensibles
+.env
+.env.local
+
+# Dépendances éventuelles
+node_modules/
