@@ -1,0 +1,67 @@
+
+@startuml
+title TechCare - Architecture logicielle en quatre couches
+
+top to bottom direction
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 12
+skinparam defaultFontName Arial
+skinparam ArrowColor #334155
+
+actor "Client" as C
+actor "Administrateur" as A
+actor "Technicien" as T
+
+rectangle "1. Couche présentation" as P #DBEAFE {
+  component "Interfaces utilisateurs\nHTML / CSS / JavaScript\nVues PHP" as UI
+}
+
+rectangle "2. Couche contrôleur" as CTRL #E0E7FF {
+  component "Routeur PHP" as R
+  component "Contrôleurs PHP" as CP
+  R --> CP
+}
+
+rectangle "3. Couche métier" as M #DCFCE7 {
+  component "Services métier\nComptes, demandes,\nprestations, notes techniques" as S
+  component "Modèles et règles de gestion" as MOD
+  S --> MOD
+}
+
+rectangle "4. Couche accès aux données" as D #FEF3C7 {
+  component "Repository SQL\nPDO" as SQL
+  component "Repository NoSQL\nPilote PHP MongoDB" as NOSQL
+}
+
+database "MySQL\nDonnées relationnelles" as MYSQL #DBEAFE
+
+database "MongoDB\nNotes techniques" as MONGO #DCFCE7
+
+C --> UI
+A --> UI
+T --> UI
+
+UI <--> R : Requêtes / réponses HTTP
+CP <--> S : Appels et résultats
+S <--> SQL : Opérations SQL
+S <--> NOSQL : Opérations NoSQL
+
+SQL <--> MYSQL : Requêtes préparées
+NOSQL <--> MONGO : Documents BSON
+
+note right of CTRL
+  Authentification
+  Sessions PHP
+  Autorisations
+  Protection CSRF
+end note
+
+note right of M
+  Validation serveur
+  Règles de gestion
+  Cohérence des données
+end note
+
+@enduml
