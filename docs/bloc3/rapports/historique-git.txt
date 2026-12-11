@@ -1,0 +1,32 @@
+﻿*   a91b7fb Bloc 3 - Mission 6 : integration de la correction des tests
+|\  
+| * 6771672 Correction : fiabilisation des tests authentification et affectations
+|/  
+* edfb85a Bloc 3 - Mission 5 : documentation et preuves du pipeline CI CD
+* 2751b8a Bloc 3 - Mission 5 : automatisation du pipeline CI CD
+* 9240efb Bloc 3 - Mission 4 : securisation systeme et reseau
+* 3137c83 Bloc 3 - Mission 3 : preparation du deploiement et sauvegardes
+* 52e79af Bloc 3 - Mission 2 : environnement isole, campagne de tests et analyse des anomalies
+* 91290de Bloc 3 - Mission 1 : strategie de tests et tests unitaires
+* 3ccd043 Mission 11 - Tests fonctionnels et documentation technique finale
+* c483528 Mission 10 - Securisation de l'application
+* 012d99e Missions 6 a 9 - Application PHP en couches, MySQL et MongoDB
+* e354447 Mission 5 - Creation et exploitation de la base MySQL
+* eac7d38 Bloc 2 - Mission 4 : modelisation Merise MCD MLD MPD et dictionnaire des donnees
+* 1321563 Bloc 2 - Mission 3 : definition de l architecture logicielle en couches
+* f38d2c3 Bloc 2 - Mission 2 : maquettage Figma et justification des choix de conception
+* fb0cbc2 Bloc 2 - Mission 1 : analyse des besoins et diagramme UML
+* 6bb116b Ajout de preuves de realisation complementaires
+* f5bf1c9 Finalisation de la documentation et du bilan personnel
+* ef6d458 Optimisation du code et verification de la securite
+* 46de81a Developpement des fonctionnalites metier JavaScript
+  bloc1
+  bloc2
+* bloc3
+  correction/fiabilisation-tests
+  main
+  remotes/origin/bloc1
+  remotes/origin/bloc2
+  remotes/origin/bloc3
+  remotes/origin/correction/fiabilisation-tests
+  remotes/origin/main

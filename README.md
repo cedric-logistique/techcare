@@ -362,3 +362,270 @@ La procédure complète de réinstallation sur un environnement vierge n'a pas �
 [Conception des maquettes](docs/bloc2/conception-maquettes.md)
 
 ![Diagramme de cas d'utilisation](docs/bloc2/diagrammes/cas-utilisation.png)
+
+---
+
+# Bloc 3 - Preparation du deploiement d'une application securisee
+
+## Presentation
+
+Candidat : Cedric Junior ABOGHE NGUEMA
+
+Formation : Concepteur Developpeur d'Applications
+
+Projet : TechCare
+
+Depot GitHub :
+https://github.com/cedric-logistique/techcare
+
+Branche de livraison :
+https://github.com/cedric-logistique/techcare/tree/bloc3
+
+## 1. Objectifs du bloc 3
+
+- Definir une strategie de tests.
+- Executer et documenter les tests.
+- Identifier et corriger les anomalies.
+- Preparer le deploiement.
+- Securiser les services et les communications.
+- Automatiser les tests et la livraison.
+- Organiser le travail collaboratif.
+
+## 2. Versions des principaux outils
+
+| Technologie | Version utilisee |
+|---|---|
+| Git | 2.56.0 |
+| Docker | 29.9.3 |
+| Docker Compose | 5.7.0 |
+| PHP | 8.3.37 |
+| Apache | 2.4.71 |
+| MySQL | 8.4.13 |
+| MongoDB | 8.0 |
+| Extension PHP MongoDB | 2.5.0 |
+| Composer | 2.11.3 |
+
+## 3. Recuperation du projet
+
+```powershell
+git clone --branch bloc3 https://github.com/cedric-logistique/techcare.git
+cd techcare
+```
+
+Les instructions de configuration et d'installation
+de l'environnement de developpement sont disponibles
+dans les sections precedentes du README.
+
+## 4. Separation des environnements
+
+| Environnement | Configuration | Port HTTP |
+|---|---|---|
+| Developpement | docker-compose.yml | 8081 |
+| Test | docker-compose.test.yml | 8083 |
+| Production locale | docker-compose.prod.yml | 8084 |
+
+Chaque environnement utilise ses propres volumes
+de stockage et ses propres parametres de connexion.
+
+Les fichiers contenant les identifiants reels
+ne sont pas versionnes.
+
+## 5. Installation de l'environnement de test
+
+Creer le fichier de configuration :
+
+```powershell
+Copy-Item .env.test.example .env.test
+```
+
+Remplacer les valeurs CHANGE_ME par des mots de
+passe adaptes a l'environnement de test.
+
+Demarrer les services :
+
+```powershell
+docker compose --env-file .env.test -f docker-compose.test.yml up -d --build --wait
+```
+
+Installer les dependances :
+
+```powershell
+docker compose --env-file .env.test -f docker-compose.test.yml exec -T app composer install
+```
+
+Initialiser MongoDB :
+
+```powershell
+foreach ($script in @("mongodb-schema.js", "mongodb-seed.js", "mongodb-user.js")) {
+    docker compose --env-file .env.test -f docker-compose.test.yml cp "database/$script" "mongodb:/tmp/$script"
+
+    docker compose --env-file .env.test -f docker-compose.test.yml exec -T mongodb sh -c 'mongosh --quiet --username "$MONGO_INITDB_ROOT_USERNAME" --password "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin "$1"' sh "/tmp/$script"
+}
+```
+
+## 6. Execution des tests
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\tests\run-tests.ps1
+```
+
+Les tests utilisent les donnees initiales de la base
+de test et doivent etre executes dans un environnement
+isole contenant les donnees attendues.
+
+Application de test :
+
+http://localhost:8083
+
+Arret de l'environnement de test :
+
+```powershell
+docker compose --env-file .env.test -f docker-compose.test.yml down
+```
+
+## 7. Resultats des tests
+
+La campagne initiale du bloc 3 a produit :
+
+| Verification | Resultat |
+|---|---|
+| Scripts PHP executes | 10/10 reussis |
+| Verifications PHP comptabilisees | 124/124 |
+| Controles HTTP | 21/21 |
+| Total des verifications comptabilisees | 145/145 |
+
+Deux scripts ont ensuite ete renforces pendant
+la mission 6.
+
+Le test d'authentification verifie desormais
+explicitement le role et le mot de passe.
+
+Le test des affectations contient quatre assertions.
+
+Les deux scripts corriges ont ete valides localement
+avec un code de sortie egal a 0.
+
+## 8. Preparation du deploiement
+
+Creer la configuration de production :
+
+```powershell
+Copy-Item .env.prod.example .env.prod
+```
+
+Remplacer les valeurs CHANGE_ME par des secrets
+forts et distincts.
+
+Construire l'image Docker :
+
+```powershell
+docker build -f Dockerfile.prod -t techcare:1.0.0 .
+```
+
+Verifier que APP_IMAGE correspond a cette image
+dans le fichier .env.prod.
+
+Demarrer les services :
+
+```powershell
+docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --wait
+```
+
+Initialiser MongoDB :
+
+```powershell
+foreach ($script in @("mongodb-schema.js", "mongodb-user.js")) {
+    docker compose --env-file .env.prod -f docker-compose.prod.yml cp "database/$script" "mongodb:/tmp/$script"
+
+    docker compose --env-file .env.prod -f docker-compose.prod.yml exec -T mongodb sh -c 'mongosh --quiet --username "$MONGO_INITDB_ROOT_USERNAME" --password "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin "$1"' sh "/tmp/$script"
+}
+```
+
+Verifier le fonctionnement :
+
+```powershell
+curl.exe -s -o NUL -w "%{http_code}" http://localhost:8084/
+```
+
+Resultat attendu : HTTP 200.
+
+La procedure detaillee est disponible dans :
+
+[Documentation du deploiement](docs/bloc3/deploiement.md)
+
+Les comptes de demonstration ne sont pas importes
+dans la base de production.
+
+La creation du premier administrateur doit etre
+effectuee de maniere securisee avant exploitation.
+
+## 9. Securisation
+
+Les bases MySQL et MongoDB de production ne disposent
+pas de ports publies directement sur le poste hote.
+
+Les communications entre les services utilisent
+un reseau Docker interne au projet.
+
+Les secrets sont separes du code source.
+
+Les recommandations relatives au pare-feu, aux
+certificats et au protocole HTTPS sont documentees.
+
+## 10. Pipeline CI/CD
+
+Workflow :
+
+.github/workflows/ci-cd.yml
+
+Le pipeline automatise :
+
+- La recuperation du code source.
+- L'installation des dependances.
+- La verification syntaxique PHP.
+- L'execution des tests.
+- Les controles HTTP.
+- La construction de l'image de production.
+- La publication des livrables.
+
+Premiere execution validee :
+
+https://github.com/cedric-logistique/techcare/actions/runs/48701078620
+
+Conclusion : success.
+
+Le pipeline prepare la livraison mais ne realise
+pas de deploiement automatique sur un serveur public.
+
+## 11. Documentation du bloc 3
+
+| Document | Lien |
+|---|---|
+| Plan de tests | [Consulter](docs/bloc3/plan-tests.md) |
+| Rapport de tests | [Consulter](docs/bloc3/rapport-tests.md) |
+| Anomalies et corrections | [Consulter](docs/bloc3/anomalies.md) |
+| Deploiement | [Consulter](docs/bloc3/deploiement.md) |
+| Sauvegarde et restauration | [Consulter](docs/bloc3/sauvegarde-restauration.md) |
+| Securisation | [Consulter](docs/bloc3/securisation.md) |
+| CI/CD | [Consulter](docs/bloc3/ci-cd.md) |
+| Travail collaboratif | [Consulter](docs/bloc3/travail-collaboratif.md) |
+| Bilan personnel | [Consulter](docs/bloc3/bilan-personnel.md) |
+| Preuves techniques | [Consulter](docs/bloc3/rapports/) |
+
+## 12. Limites et perspectives
+
+Le deploiement a ete realise localement avec Docker.
+
+Le deploiement public, la configuration effective
+du pare-feu et de HTTPS, ainsi que les essais de
+restauration restent a realiser.
+
+Les tests visuels et JavaScript dans un navigateur
+n'ont pas ete executes pendant le bloc 3.
+
+La procedure complete d'installation de production
+sur une machine vierge reste a revalider.
+
+Le projet constitue une base documentee pour
+la preparation d'une mise en production securisee.
+

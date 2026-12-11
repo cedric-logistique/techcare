@@ -1,0 +1,11 @@
+﻿
+
+id         : 48702889324
+name       : TechCare - CI/CD
+status     : completed
+conclusion : success
+head_sha   : a91b7fbdc9c6c9b07fe087deaf04cd358a5433dd
+html_url   : https://github.com/cedric-logistique/techcare/actions/runs/48702889324
+
+
+
