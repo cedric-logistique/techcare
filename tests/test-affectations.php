@@ -6,39 +6,61 @@ require_once __DIR__ . '/../app/Repositories/AffectationRepository.php';
 
 $repository = new AffectationRepository();
 
-$techniciens = $repository->findAllTechniciens();
+$passed = 0;
+$failed = 0;
 
-echo "=== TECHNICIENS ===" . PHP_EOL;
+function check(string $name, bool $condition): void
+{
+    global $passed, $failed;
 
-foreach ($techniciens as $technicien) {
-    echo $technicien['id'] . ' - '
-        . $technicien['prenom'] . ' '
-        . $technicien['nom'] . PHP_EOL;
+    if ($condition) {
+        $passed++;
+        echo "[OK] " . $name . PHP_EOL;
+    } else {
+        $failed++;
+        echo "[ECHEC] " . $name . PHP_EOL;
+    }
 }
 
-echo PHP_EOL;
-echo "Total : " . count($techniciens) . PHP_EOL;
+echo "=== TESTS DES AFFECTATIONS ===" . PHP_EOL;
 
-echo PHP_EOL;
-echo "=== AFFECTATIONS DE LA DEMANDE 2 ===" . PHP_EOL;
+$techniciens = $repository->findAllTechniciens();
+
+check(
+    'Trois techniciens disponibles',
+    count($techniciens) === 3
+);
 
 $affectations = $repository->findByDemande(2);
 
-foreach ($affectations as $affectation) {
-    echo $affectation['prenom'] . ' '
-        . $affectation['nom'] . PHP_EOL;
-}
-
-echo "Total : " . count($affectations) . PHP_EOL;
-
-echo PHP_EOL;
-echo "=== INTERVENTIONS DU TECHNICIEN 8 ===" . PHP_EOL;
+check(
+    'Deux techniciens affectes a la demande 2',
+    count($affectations) === 2
+);
 
 $demandes = $repository->findByTechnicien(8);
 
-foreach ($demandes as $demande) {
-    echo $demande['reference'] . ' - '
-        . $demande['statut'] . PHP_EOL;
-}
+check(
+    'Trois interventions affectees au technicien 8',
+    count($demandes) === 3
+);
 
-echo "Total : " . count($demandes) . PHP_EOL;
+$references = array_column($demandes, 'reference');
+
+sort($references);
+
+check(
+    'References des interventions conformes',
+    $references === [
+        'TC-2026-0002',
+        'TC-2026-0004',
+        'TC-2026-0009'
+    ]
+);
+
+echo PHP_EOL;
+echo "Total : " . ($passed + $failed) . PHP_EOL;
+echo "Reussis : " . $passed . PHP_EOL;
+echo "Echoues : " . $failed . PHP_EOL;
+
+exit($failed === 0 ? 0 : 1);
