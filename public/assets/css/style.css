@@ -1,0 +1,547 @@
+
+/* ==================================================
+   TECHCARE - Feuille de style principale
+   ================================================== */
+
+/* 1. Variables graphiques */
+
+:root {
+    --dark: #0f172a;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --accent: #38bdf8;
+    --background: #f8fafc;
+    --text: #334155;
+    --white: #ffffff;
+    --border: #cbd5e1;
+    --success: #166534;
+    --error: #b91c1c;
+    --radius: 12px;
+}
+
+/* 2. Réinitialisation et styles généraux */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Inter, Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 3. Navigation */
+
+.header {
+    background: var(--dark);
+    color: var(--white);
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 80px;
+    padding: 16px 0;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+/* 4. Boutons et accessibilité */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    background: var(--primary);
+    color: var(--white);
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: #dbeafe;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+:focus-visible {
+    outline: 3px solid #0284c7;
+    outline-offset: 4px;
+}
+
+/* 5. Section d'accueil */
+
+.hero {
+    padding: 80px 0;
+    background: linear-gradient(135deg, #eff6ff, #dbeafe);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 48px;
+}
+
+.tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 8px 16px;
+    border-radius: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    color: var(--dark);
+    margin-bottom: 24px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 28px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-visual svg {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: auto;
+}
+
+/* 6. Organisation des sections */
+
+.section {
+    padding: 72px 0;
+}
+
+.section-alt {
+    background: #eaf1fa;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+h2 {
+    color: var(--dark);
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    color: var(--dark);
+    line-height: 1.4;
+}
+
+/* 7. Recherche des prestations */
+
+.search {
+    width: 100%;
+    max-width: 500px;
+    margin: 8px 0 30px;
+}
+
+/* 8. Cartes des prestations */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    font-size: 36px;
+}
+
+.service-card p {
+    flex-grow: 1;
+}
+
+.price {
+    color: var(--primary);
+    font-size: 30px;
+}
+
+/* 9. Tableau des tarifs */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+}
+
+th,
+td {
+    padding: 18px;
+    border: 1px solid var(--border);
+    text-align: left;
+}
+
+th {
+    background: var(--dark);
+    color: var(--white);
+}
+
+tbody tr:hover {
+    background: #eff6ff;
+}
+
+/* 10. Formulaire de demande d'intervention */
+
+.form-card {
+    max-width: 850px;
+    margin: 24px auto;
+    padding: 32px;
+    background: var(--white);
+    border: 1px solid #e2e8f0;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-info {
+    font-size: 14px;
+    margin: 16px 0;
+}
+
+/* 11. Affichage automatique du tarif */
+
+.estimated-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #eff6ff;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 24px 0;
+}
+
+.estimated-price strong {
+    color: var(--primary);
+    font-size: 26px;
+}
+
+/* 12. Validation et messages d'erreur */
+
+.error {
+    color: var(--error);
+    font-size: 13px;
+}
+
+.error:empty {
+    display: none;
+}
+
+.invalid {
+    border: 2px solid var(--error);
+    background-color: #fef2f2;
+}
+
+/* 13. Récapitulatif de la demande */
+
+#recapitulatif h3 {
+    font-size: 24px;
+    margin-bottom: 24px;
+}
+
+#recapitulatif-contenu {
+    margin-bottom: 24px;
+}
+
+#recapitulatif-contenu p {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+#recapitulatif-contenu strong {
+    color: var(--dark);
+}
+
+/* 14. Message de confirmation */
+
+.success {
+    padding: 20px;
+    background: #dcfce7;
+    color: var(--success);
+    border-radius: 8px;
+}
+
+#confirmation {
+    max-width: 850px;
+    margin: 24px auto;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* 15. Pied de page */
+
+.footer {
+    background: var(--dark);
+    color: #cbd5e1;
+    padding-top: 48px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 32px;
+}
+
+.footer h3,
+.footer .logo {
+    color: var(--white);
+}
+
+.footer h3 {
+    margin-bottom: 12px;
+}
+
+.footer a {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.footer a:hover {
+    color: var(--accent);
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #334155;
+    padding: 20px;
+    margin-top: 32px;
+}
+
+/* ==================================================
+   16. RESPONSIVE DESIGN
+   ================================================== */
+
+/* Tablettes */
+
+@media (max-width: 1024px) {
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-grid {
+        gap: 24px;
+    }
+}
+
+/* Smartphones */
+
+@media (max-width: 600px) {
+
+    .navigation {
+        flex-direction: column;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .hero {
+        padding: 48px 0;
+    }
+
+    .hero-grid,
+    .services-grid,
+    .form-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .section {
+        padding: 40px 0;
+    }
+
+    h2 {
+        font-size: 26px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+
+    .footer-grid {
+        text-align: center;
+    }
+}
+
+/* 17. Accessibilité : réduction des animations */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+    }
+}

@@ -76,7 +76,7 @@ VALUES
 -- A remplacer avant toute utilisation reelle.
 
 SET @password_hash =
-    '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2uheWG/igi.';
+    '$2y$10$A.9ux1dVFN30WGAqn6YdtObJ6A75crjnwou8aUJeFjikXmKJj3P0.';
 
 -- =====================================================
 -- 5. INSERTION DES CLIENTS

@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y \
     libssl-dev \
     pkg-config \
     && docker-php-ext-install pdo_mysql zip \
-    && pecl install mongodb-2.1.1 \
+    && pecl install mongodb-2.5.0 \
     && docker-php-ext-enable mongodb \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*

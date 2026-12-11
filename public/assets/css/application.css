@@ -1,0 +1,269 @@
+.tc-app {
+    margin: 0;
+    background: #f8fafc;
+    color: #334155;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+.tc-app * {
+    box-sizing: border-box;
+}
+
+.tc-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+.tc-header {
+    background: #0f172a;
+    color: white;
+    padding: 18px 0;
+}
+
+.tc-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.tc-logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.tc-logo span {
+    color: #38bdf8;
+}
+
+.tc-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.tc-nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.tc-nav form {
+    margin: 0;
+}
+
+.tc-main {
+    flex: 1;
+    padding: 40px 0;
+}
+
+.tc-app h1,
+.tc-app h2,
+.tc-app h3 {
+    color: #0f172a;
+    margin-bottom: 16px;
+}
+
+.tc-hero {
+    background: #0f172a;
+    color: white;
+    border-radius: 20px;
+    padding: 60px 40px;
+    margin-bottom: 35px;
+}
+
+.tc-hero h1 {
+    color: white;
+    font-size: clamp(30px, 5vw, 48px);
+}
+
+.tc-hero p {
+    max-width: 700px;
+    margin-bottom: 25px;
+}
+
+.tc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+    margin: 24px 0;
+}
+
+.tc-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, .05);
+}
+
+.tc-button {
+    display: inline-block;
+    background: #2563eb;
+    color: white !important;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tc-button:hover {
+    background: #1d4ed8;
+}
+
+.tc-secondary {
+    background: #475569;
+}
+
+.tc-danger {
+    background: #b91c1c;
+}
+
+.tc-auth {
+    max-width: 550px;
+    margin: 20px auto;
+}
+
+.tc-field {
+    margin-bottom: 18px;
+}
+
+.tc-field label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.tc-field input,
+.tc-field select,
+.tc-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+    color: #0f172a;
+}
+
+.tc-field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.tc-field input:focus,
+.tc-field select:focus,
+.tc-field textarea:focus {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+}
+
+.tc-alert {
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.tc-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.tc-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.tc-price {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.tc-table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+}
+
+.tc-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.tc-table th,
+.tc-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tc-table th {
+    background: #0f172a;
+    color: white;
+}
+
+.tc-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1e40af;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tc-stat {
+    font-size: 34px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.tc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.tc-footer {
+    background: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 30px 0;
+}
+
+@media (max-width: 768px) {
+    .tc-navigation,
+    .tc-nav {
+        justify-content: center;
+    }
+
+    .tc-hero {
+        padding: 30px 20px;
+    }
+
+    .tc-main {
+        padding: 24px 0;
+    }
+
+    .tc-card {
+        padding: 18px;
+    }
+
+    .tc-grid {
+        grid-template-columns: 1fr;
+    }
+}
