@@ -11,30 +11,36 @@ $user = $repository->findByEmail(
 );
 
 if ($user === null) {
-    echo "Compte introuvable." . PHP_EOL;
+    echo "[ECHEC] Compte introuvable." . PHP_EOL;
     exit(1);
 }
 
-echo "====================================" . PHP_EOL;
-echo " TECHCARE - VERIFICATION DU COMPTE" . PHP_EOL;
-echo "====================================" . PHP_EOL;
+$passwordValid = password_verify(
+    'password',
+    $user['mot_de_passe']
+);
+
+$roleValid = $user['role'] === 'technicien';
+
+echo "=== VERIFICATION DU COMPTE TECHNICIEN ===" . PHP_EOL;
 
 echo "ID : " . $user['id'] . PHP_EOL;
 echo "Nom : " . $user['nom'] . PHP_EOL;
-echo "Prenom : " . $user['prenom'] . PHP_EOL;
 echo "Email : " . $user['email'] . PHP_EOL;
 echo "Role : " . $user['role'] . PHP_EOL;
 
-echo "Longueur du hash : "
-    . strlen($user['mot_de_passe'])
+echo "Verification du role : "
+    . ($roleValid ? 'OK' : 'ECHEC')
     . PHP_EOL;
 
 echo "Verification du mot de passe : "
-    . (
-        password_verify('password', $user['mot_de_passe'])
-        ? 'OK'
-        : 'ECHEC'
-    )
+    . ($passwordValid ? 'OK' : 'ECHEC')
     . PHP_EOL;
 
-echo "====================================" . PHP_EOL;
+$success = $passwordValid && $roleValid;
+
+echo "RESULTAT : "
+    . ($success ? 'SUCCES' : 'ECHEC')
+    . PHP_EOL;
+
+exit($success ? 0 : 1);
