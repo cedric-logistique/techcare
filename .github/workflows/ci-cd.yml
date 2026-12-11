@@ -1,0 +1,136 @@
+name: TechCare - CI/CD
+
+on:
+  push:
+    branches:
+      - bloc3
+      - main
+  pull_request:
+    branches:
+      - bloc3
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Verification et tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Recuperation du code source
+        uses: actions/checkout@v4
+
+      - name: Verification des outils
+        run: |
+          docker --version
+          docker compose version
+          pwsh --version
+
+      - name: Configuration de l'environnement de test
+        run: |
+          cp .env.test.example .env.test
+          sed -i "s/CHANGE_ME/$(openssl rand -hex 24)/g" .env.test
+
+      - name: Validation de Docker Compose
+        run: |
+          docker compose --env-file .env.test -f docker-compose.test.yml config --quiet
+
+      - name: Demarrage de l'environnement de test
+        run: |
+          docker compose --env-file .env.test -f docker-compose.test.yml up -d --build --wait
+
+      - name: Installation des dependances PHP
+        run: |
+          docker compose --env-file .env.test -f docker-compose.test.yml exec -T app composer install --no-interaction --prefer-dist
+
+      - name: Verification des dependances
+        run: |
+          docker compose --env-file .env.test -f docker-compose.test.yml exec -T app composer check-platform-reqs
+
+      - name: Initialisation de MongoDB
+        run: |
+          for script in mongodb-schema.js mongodb-seed.js mongodb-user.js; do
+            docker compose --env-file .env.test -f docker-compose.test.yml cp "database/$script" "mongodb:/tmp/$script"
+
+            docker compose --env-file .env.test -f docker-compose.test.yml exec -T mongodb sh -c 'mongosh --quiet --username "$MONGO_INITDB_ROOT_USERNAME" --password "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin "$1"' sh "/tmp/$script"
+          done
+
+      - name: Verification syntaxique PHP
+        run: |
+          docker compose --env-file .env.test -f docker-compose.test.yml exec -T app sh -c 'find app config routes public tests -name "*.php" -print0 | xargs -0 -n1 php -l'
+
+      - name: Execution des tests automatises
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force docs/bloc3/rapports
+
+          & ./tests/run-tests.ps1 |
+            Tee-Object -FilePath docs/bloc3/rapports/ci-tests.txt
+
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Verification HTTP
+        run: |
+          for route in / /connexion /inscription /prestations; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:8083$route")
+            echo "$route : HTTP $code"
+            test "$code" = "200" || exit 1
+          done
+
+      - name: Conservation du rapport de tests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: techcare-rapport-tests
+          path: docs/bloc3/rapports/ci-tests.txt
+          if-no-files-found: warn
+
+      - name: Arret de l'environnement de test
+        if: always()
+        run: |
+          docker compose --env-file .env.test -f docker-compose.test.yml down -v
+
+  build:
+    name: Construction de production
+    runs-on: ubuntu-latest
+    needs: tests
+    timeout-minutes: 30
+
+    steps:
+      - name: Recuperation du code source
+        uses: actions/checkout@v4
+
+      - name: Construction de l'image Docker
+        run: |
+          docker build -f Dockerfile.prod -t techcare:ci .
+
+      - name: Verification de l'image
+        run: |
+          docker run --rm techcare:ci composer check-platform-reqs
+
+          docker run --rm techcare:ci test -f /var/www/html/public/index.php
+
+          docker run --rm techcare:ci test -f /var/www/html/vendor/autoload.php
+
+      - name: Verification de l'absence des secrets
+        run: |
+          for file in .env .env.test .env.prod .git; do
+            docker run --rm techcare:ci test ! -e "/var/www/html/$file"
+          done
+
+      - name: Preparation du livrable
+        run: |
+          docker save techcare:ci | gzip > techcare-production.tar.gz
+
+      - name: Publication du livrable
+        uses: actions/upload-artifact@v4
+        with:
+          name: techcare-image-production
+          path: techcare-production.tar.gz
+          retention-days: 7
