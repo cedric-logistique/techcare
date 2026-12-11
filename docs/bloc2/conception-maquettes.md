@@ -1,4 +1,4 @@
-
+﻿
 # Mission 2 – Conception et maquettage de l'application
 
 ## 1. Objectif du maquettage
@@ -66,7 +66,7 @@ Cette organisation facilite la navigation et prépare la mise en place des autor
 
 Figma Make a été utilisé pour réaliser un prototype interactif et visualiser les parcours utilisateurs avant le développement.
 
-Lien du prototype Figma : À COMPLETER
+Lien du prototype Figma : https://www.figma.com/make/7BFURWd4N3sVvTJSo2bC8v/Espace-client-TechCare?t=1BWo8JUu6F1XsaiN-1&preview-route=%2F%23admin-intervention%2FTC-2026-008
 
 ## 7. Captures des maquettes
 
@@ -89,3 +89,4 @@ Lien du prototype Figma : À COMPLETER
 ## 8. Conclusion
 
 Le maquettage permet de définir l'organisation des interfaces et les parcours utilisateurs avant le développement. Il constitue une référence pour la réalisation des fonctionnalités et contribue à la cohérence générale de l'application.
+
