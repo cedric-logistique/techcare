@@ -26,3 +26,6 @@ coverage/
 
 # Fichiers utilisateurs
 storage/uploads/
+
+# Sauvegardes des bases de donnees
+backups/

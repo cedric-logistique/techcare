@@ -21,3 +21,13 @@ coverage
 *.tmp
 
 README.md
+
+# Exclusions complementaires
+.env.example
+database
+storage/uploads
+backups
+*.sql
+*.zip
+Dockerfile*
+docker-compose*.yml
